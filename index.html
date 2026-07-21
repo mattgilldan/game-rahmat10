@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Matematika Riko</title>
+    <!-- Ini kode untuk menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <div class="header">
+        <h2>Kuis Matematika Riko</h2>
+        <img src="assets/image/foto1.jpg" style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:4px solid rgba(255,255,255,0.5); margin-top:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+    </div>
+
+    <div class="isi">
+        <!-- MENU -->
+        <div id="menu" class="halaman aktif">
+            <p style="color:#718096; margin-bottom:20px; font-size:14px;">Yuk bantu Riko belajar hitung!</p>
+            <button class="tombol btn-start" onclick="pindah('cerita')">Mulai Bermain</button>
+            <button class="tombol btn-level" onclick="pindah('pilihlevel')">Pilih Level</button>
+            <button class="tombol btn-set" onclick="pindah('pengaturan')">Pengaturan</button>
+            <button class="tombol btn-back" onclick="keluar()">Keluar</button>
+        </div>
+
+        <!-- CERITA -->
+        <div id="cerita" class="halaman">
+            <img src="assets/image/foto2.jpg" style="width:100px; height:100px; object-fit:cover; border-radius:20px; margin-bottom:15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <p style="color:#4a5568; line-height:1.7; font-size:14px; margin-bottom:20px; text-align:center;">
+                Riko adalah kucing yang besok mau ujian matematika. 
+                Dia belum terlalu pintar, jadi butuh bantuan kamu buat latihan soal.
+                Kalau skor kamu di atas 70, level selanjutnya bakal kebuka.
+            </p>
+            <button class="tombol btn-start" onclick="pindah('pilihlevel')">Siap, Gas!</button>
+            <button class="tombol btn-back" onclick="pindah('menu')">Kembali</button>
+        </div>
+
+        <!-- PILIH LEVEL -->
+        <div id="pilihlevel" class="halaman" style="width:100%;">
+            <p style="font-weight:bold; color:#2d3748; margin-bottom:15px; font-size:18px;">Pilih Level</p>
+            <div class="lv-card" onclick="mulai(1)">
+                <div class="lv-icon lv-1-bg">1</div>
+                <div class="lv-info">
+                    <div class="lv-title">Penjumlahan & Pengurangan</div>
+                    <div class="lv-desc">10 soal dasar untuk pemula</div>
+                </div>
+            </div>
+            <div class="lv-card lock" id="lvl2" onclick="mulai(2)">
+                <div class="lv-icon lv-2-bg">2</div>
+                <div class="lv-info">
+                    <div class="lv-title">Perkalian & Pembagian</div>
+                    <div class="lv-desc">Selesaikan level 1 dulu (min 3 benar)</div>
+                </div>
+            </div>
+            <button class="tombol btn-back" style="margin-top:15px;" onclick="pindah('menu')">Kembali</button>
+        </div>
+
+        <!-- KUIS -->
+        <div id="kuis" class="halaman" style="width:100%;">
+            <div class="kuis-kontrol">
+                <button class="btn-kecil" onclick="jeda()">⏸ Jeda</button>
+                <button class="btn-kecil btn-kecil-merah" onclick="konfirmasiKeluarKuis()">🏠 Menu</button>
+            </div>
+            <div class="info-bar">
+                <div class="hud-card">Nyawa<span id="nyawa">❤️❤️❤️</span></div>
+                <div class="hud-card">Skor<span id="skor">0</span></div>
+                <div class="hud-card">Soal<span id="nosoal">1/10</span></div>
+            </div>
+            <div class="timer-track"><div class="timer-fill" id="timerbar"></div></div>
+            <div class="q-card">
+                <div class="q-label" id="soallabel">Soal 1 dari 10</div>
+                <div class="q-text" id="soalisi">5 + 3 = ?</div>
+                <div class="q-type" id="soalket">Penjumlahan</div>
+            </div>
+            <div class="ops-grid" id="jawaban">
+                <button class="ops-btn" onclick="jawab(0)">8</button>
+                <button class="ops-btn" onclick="jawab(1)">7</button>
+                <button class="ops-btn" onclick="jawab(2)">9</button>
+                <button class="ops-btn" onclick="jawab(3)">6</button>
+            </div>
+        </div>
+
+        <!-- HASIL -->
+        <div id="hasil" class="halaman">
+            <div class="res-icon" id="hicon">-</div>
+            <div class="res-title" id="hjudul">-</div>
+            <div class="res-score" id="hskor">0</div>
+            <div class="res-det" id="hdetail1">-</div>
+            <div class="res-det" id="hdetail2">-</div>
+            <p class="res-msg" id="hpesan">-</p>
+            <button class="tombol btn-level" onclick="pindah('pilihlevel')">Pilih Level</button>
+            <button class="tombol btn-back" onclick="pindah('menu')">Menu Utama</button>
+        </div>
+
+        <!-- PENGATURAN -->
+        <div id="pengaturan" class="halaman" style="width:100%;">
+            <p style="font-weight:bold; color:#2d3748; margin-bottom:15px; font-size:18px;">Pengaturan</p>
+            <div class="set-item">
+                <div class="set-label">Volume Musik <b id="vmusik">70%</b></div>
+                <input type="range" class="set-track" min="0" max="100" value="70" oninput="document.getElementById('vmusik').textContent=this.value+'%'; musikVol=this.value">
+            </div>
+            <div class="set-item">
+                <div class="set-label">Volume Suara <b id="vsuara">80%</b></div>
+                <input type="range" class="set-track" min="0" max="100" value="80" oninput="document.getElementById('vsuara').textContent=this.value+'%'; suaraVol=this.value">
+            </div>
+            <div class="set-item">
+                <div class="set-label">Waktu Per Soal <b id="vwaktu">15 detik</b></div>
+                <input type="range" class="set-track" min="10" max="30" value="15" oninput="document.getElementById('vwaktu').textContent=this.value+' detik'; waktuSoal=this.value">
+            </div>
+            <button class="tombol btn-back" style="margin-top:10px;" onclick="pindah('menu')">Kembali</button>
+        </div>
+    </div>
+    <div class="footer">UAS Pengantar Aplikasi Permainan - 2025</div>
+</div>
+
+<!-- Popup -->
+<div class="overlay" id="overlay">
+    <div class="pop-box">
+        <div class="pop-icon" id="picon">-</div>
+        <div class="pop-title" id="pjudul">-</div>
+        <div class="pop-msg" id="pisi">-</div>
+        <button class="tombol btn-start" style="width:160px; height:45px;" onclick="lanjut()">Lanjut</button>
+    </div>
+</div>
+
+<!-- Audio SFX & Musik -->
+<audio id="audBenar" src="assets/audio/benar.mp3" preload="auto"></audio>
+<audio id="audSalah" src="assets/audio/salah.mp3" preload="auto"></audio>
+<audio id="audKlik" src="assets/audio/klik.mp3" preload="auto"></audio>
+<audio id="audKalah" src="assets/audio/kalah.mp3" preload="auto"></audio>
+<audio id="audMenang" src="assets/audio/menang.mp3" preload="auto"></audio>
+<audio id="audMusik" src="assets/audio/musik.mp3" preload="auto" loop></audio>
+
+<!-- Popup Jeda -->
+<div class="overlay" id="overlayJeda">
+    <div class="pop-box">
+        <div class="pop-icon">⏸️</div>
+        <div class="pop-title">Game Dijeda</div>
+        <div class="pop-msg">Skor sementara: <b id="jedaSkor">0</b></div>
+        <button class="tombol btn-start" style="width:200px; height:45px;" onclick="lanjutkanGame()">Lanjutkan</button>
+        <button class="tombol btn-back" style="width:200px; height:42px;" onclick="konfirmasiKeluarKuis()">Kembali ke Menu</button>
+    </div>
+</div>
+
+<!-- Popup Konfirmasi Keluar -->
+<div class="overlay" id="overlayKonfirmasi">
+    <div class="pop-box">
+        <div class="pop-icon">🚪</div>
+        <div class="pop-title">Kembali ke Menu?</div>
+        <div class="pop-msg">Progres kuis ini akan hilang kalau kamu keluar sekarang.</div>
+        <button class="tombol btn-back" style="width:200px; height:45px; background:linear-gradient(135deg, #fc8181 0%, #f56565 100%);" onclick="konfirmYa()">Ya, Kembali</button>
+        <button class="tombol btn-start" style="width:200px; height:42px;" onclick="konfirmBatal()">Batal</button>
+    </div>
+</div>
+
+<!-- Ini kode untuk menghubungkan ke file JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
